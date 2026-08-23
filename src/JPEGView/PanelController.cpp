@@ -31,7 +31,10 @@ void CPanelController::OnPaintPanel(CDC & dc, const CPoint& offset)  {
 }
 
 void CPanelController::InvalidateMainDlg() { 
-	m_pMainDlg->Invalidate(); 
+	// Do not erase the background: WM_PAINT always repaints the full client
+	// area, so erasing here only causes a one-frame flash of solid background
+	// color before the panel becomes visible.
+	m_pMainDlg->Invalidate(FALSE); 
 }
 
 CJPEGImage* CPanelController::CurrentImage() { 

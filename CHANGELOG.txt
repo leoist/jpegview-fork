@@ -1,4 +1,9 @@
 JPEGView Changelog
+
+[1.3.47] 2026-08-23
+Bug fixes:
+- Fix one-frame flicker of the main window when toggling the file info (EXIF) panel from the context menu
+  (panel controllers invalidated the whole client area with background erase before the slow repaint)
 ******************
 
 [1.3.46] 2023-10-07
